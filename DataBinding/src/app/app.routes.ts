@@ -11,6 +11,7 @@ import { DashboardOrders } from './pages/dashboard-orders/dashboard-orders';
 import { Notfound } from './notfound/notfound';
 import { DashboardSetting } from './pages/dashboard-setting/dashboard-setting';
 export const routes: Routes = [
+//normal pathing is eager loading, loadinng is done as soon as aplication starts
 {
     path:'',
     component:Login
@@ -28,9 +29,11 @@ export const routes: Routes = [
     component:Contact
 },
 
+
+//lazy loading, we use the loadComponent: ()+>import('path')
 {
     path:'pages/product',
-    component:Products
+    loadComponent: () => import ('./pages/products/products').then(c=>c.Products)
 }
 ,{
     path:'pages/home',
